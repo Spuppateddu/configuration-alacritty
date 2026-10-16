@@ -41,6 +41,8 @@ args = ["-c", 'f="$HOME/.tmuxrc/scripts/default_session.sh"; [ -x "$f" ] && exec
 [window]
 # No `opacity` here — the theme owns it, unless opacity.local.toml says otherwise.
 # decorations = "none"
+# Leftover pixels (under one row) split around the grid, not all under tmux's bar.
+dynamic_padding = true
 
 [[keyboard.bindings]]
 key = "Return"
