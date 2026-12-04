@@ -132,15 +132,6 @@ fi
 # ── Wiring ───────────────────────────────────────────────────────────────────
 link "$REPO/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
 
-# Older versions linked a fontconfig fallback rule that no longer exists; the
-# symlink survives as a dangling link fontconfig ignores. Removed only if it
-# still points into this repo — a real file of that name is the user's.
-stale_fc="$HOME/.config/fontconfig/conf.d/62-alacritty-mono-symbols.conf"
-if [[ -L "$stale_fc" ]] && [[ "$(readlink "$stale_fc")" == *"/fontconfig/62-alacritty-mono-symbols.conf" ]]; then
-    run rm -f "$stale_fc"
-    [[ "$DRY_RUN" == true ]] || ok "removed stale ${stale_fc/#$HOME/\~}"
-fi
-
 # -r when fonts were added: plain -f has been seen leaving new files uncached.
 if [[ "$FONTS_CHANGED" == true ]]; then
     run fc-cache -rf
