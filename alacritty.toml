@@ -46,6 +46,14 @@ args = ["-c", 's="$(getent passwd "$(id -un)" | cut -d: -f7)"; [ -x "$s" ] && ex
 # Leftover pixels (under one row) split around the grid, not all under tmux's bar.
 dynamic_padding = true
 
+# Hide the yellow WARN bar; errors still show. Claude Code copies twice at once
+# (xclip, plus OSC 52 through tmux), so Alacritty loses the race for the X
+# clipboard and warns "Failed to set new owner of XCB selection" — the text is
+# copied anyway (xclip holds it). Turning OSC 52 off instead would break copying
+# from tmux and from SSH sessions.
+[debug]
+log_level = "Error"
+
 [[keyboard.bindings]]
 key = "Return"
 mods = "Shift"
